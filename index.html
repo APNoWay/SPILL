@@ -60,6 +60,7 @@ small{color:var(--dim);font-weight:500;font-size:13px}
   </div>
 </section>
 <div id="toast" role="status"></div>
+<div id="fs" hidden><div class="pan"><h1 data-t="fsH"></h1><p data-t="fs1"></p><p data-t="fs2"></p><p id="fsR"></p><button id="fsGo" data-t="fsGo"></button></div></div>
 
 <section id="sett" class="scr sheet"><div class="row"><button class="bk" aria-label="Back">←</button><h1 data-t="sett"></h1></div>
   <div class="pan"><div id="sws"></div><div class="row"><button id="bAb" data-t="how"></button><button id="full"></button></div></div></section>
@@ -76,7 +77,7 @@ small{color:var(--dim);font-weight:500;font-size:13px}
 
 <section id="setup" class="scr">
   <div class="row"><button class="bk" aria-label="Back">←</button><h1 data-t="setup"></h1><span class="sp"></span><button id="sPlay" class="go" data-t="play" style="font-size:20px;padding:8px 32px"></button></div>
-  <div class="pan"><div><small data-t="gtype"></small><div id="gms" class="ch"></div><p id="gmd"></p></div><div><small data-t="arena"></small><div id="maps"></div></div><div><small data-t="level"></small><div id="levels" class="ch"></div></div><div class="sv"><small data-t="scen"></small><div id="scens" class="ch"></div></div><div><small data-t="bsize"></small><div id="sizes" class="ch"></div></div><div class="sv"><small data-t="haz"></small><div id="rules" class="row"></div><p id="hint"></p></div></div>
+  <div class="pan"><div><small data-t="gtype"></small><div id="gms" class="ch"></div><p id="gmd"></p></div><div><small data-t="arena"></small><div id="maps"></div></div><div><small data-t="level"></small><div id="levels" class="ch"></div></div><div class="sv"><small data-t="scen"></small><div id="scens" class="ch"></div></div><div><small data-t="bsize"></small><div id="sizes" class="ch"></div></div><div id="spkB"><small data-t="spkH"></small><div id="spk" class="ch"></div></div><div class="sv"><small data-t="haz"></small><div id="rules" class="row"></div><p id="hint"></p></div></div>
 </section>
 
 <style>
@@ -150,7 +151,7 @@ input[type=range]{width:100%;accent-color:#2fa7a0;height:44px;touch-action:pan-x
 <section id="ab" class="scr"><div class="pan"><h1 data-t="abilities" style="margin-bottom:8px"></h1><ul id="abl"></ul><button class="bk go" data-t="back"></button></div></section>
 <section id="end" class="scr"><div class="pan"><h1 id="eT"></h1><p id="eS"></p><p id="eR"></p></div><div class="row"><button id="eHome" data-t="menu"></button><button id="eAgain" class="go big" data-t="again"></button></div></section>
 
-<script type="module" src="game.js?v=1.5.0"></script>
+<script type="module" src="game.js?v=1.5.1"></script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});navigator.storage?.persist?.().catch(()=>{})</script>
 <style>
 /* Liquid Glass: bright rim, soft inner light, colour from what lies behind. Real blur only in menus, so play stays fast. */
@@ -171,6 +172,7 @@ button{border-radius:20px;transition:transform .18s cubic-bezier(.3,1.6,.5,1),fi
 #pMis,#pRec{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:6px}.mi,.rc{position:relative;overflow:hidden;border-radius:16px;padding:12px 14px;background:#04121f80;display:flex;justify-content:space-between;gap:10px}.mi i{position:absolute;left:0;bottom:0;height:5px;background:#ffc62e}.mi.ok{background:#1c6b4f99}.rc b{font-size:20px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;align-items:center}.two .big{width:100%}.jn{display:flex;gap:8px}#mpC{font:600 24px Fredoka;letter-spacing:5px;text-transform:uppercase;text-align:center;color:#fff;background:#04121f99;border:1px solid #ffffff4d;border-radius:18px;min-width:0;width:100%;min-height:56px}#mpC::placeholder{color:#ffffff38}#mpE,#mpSt{margin:10px 0;min-height:1.3em}#mpE{color:#ffc2b3}#mpCode{display:block;font-size:40px;letter-spacing:7px;line-height:1.1;user-select:all;-webkit-user-select:all}
 #mpPl{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-bottom:12px}#mpPl .card{text-align:center}#mpPl span{position:absolute;left:0;right:0;bottom:3px;font-size:14px;text-shadow:0 1px 3px #000}@media(max-width:560px){#mpPl{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#fs{position:fixed;inset:0;z-index:30;background:#081826b8;display:grid;place-items:center;padding:16px}#fs .pan{max-width:520px;max-height:100%;overflow:auto;background:var(--gl),#12304af2;display:flex;flex-direction:column;gap:12px;align-items:flex-start;padding:20px 24px}#fs p{font-size:18px;line-height:1.35}#fsR{color:#ffe08a}#fsR:empty{display:none}
 #toast{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));transform:translate(-50%,-90px);background:var(--gl),#10283ddd;box-shadow:var(--rim);border-radius:22px;padding:11px 22px;z-index:20;transition:transform .35s cubic-bezier(.3,1.4,.5,1);pointer-events:none;text-align:center;max-width:90vw}#toast.on{transform:translate(-50%,0)}
 .tag{border-radius:16px;background:var(--gl),#0f253a8c}#hud #quit{background:var(--gl),#0f253a8c;border-radius:16px}#btn button{background:linear-gradient(145deg,#ffffff4d,#ffffff0d 42%,#ffffff26),#12304a7a;border:0;box-shadow:inset 0 2px 1px #ffffffa0,inset 0 0 0 1.5px #ffffff52,inset 0 -8px 14px -6px #ffffff50;will-change:transform}#joy{border:0;background:radial-gradient(circle,#ffffff14 40%,#ffffff2b),#12304a66;box-shadow:inset 0 2px 1px #ffffff80,inset 0 0 0 1.5px #ffffff40}#joy b{background:radial-gradient(circle at 36% 28%,#fff,#dfeaf2 55%,#a9bfce);box-shadow:0 4px 12px #0006;will-change:transform}
 .tb{color:#8cc4ff}.tr{color:#ff9d9d}#got{right:max(12px,env(safe-area-inset-right));top:calc(max(12px,env(safe-area-inset-top)) + 42px);color:#ffe08a}#got::before{content:"● "}.low #got{top:max(12px,env(safe-area-inset-top));right:auto;left:calc(50% - 130px)}
