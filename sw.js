@@ -1,5 +1,5 @@
 /* newest version first, saved copy when offline */
-const C='rumblok-v1',F=['./','index.html','game.js','three.js','fredoka.woff2','manifest.webmanifest','ikon-180.png','ikon-192.png','ikon-512.png','logo.png','m0.jpg','m1.jpg','m2.jpg','m3.jpg','m4.jpg','m5.jpg','m6.jpg','m7.jpg','m8.jpg','m9.jpg'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
+const C='rumblok-1.5.0',F=["./", "index.html", "game.js?v=1.5.0", "three.js", "fx.js?v=1.5.0", "peer.js", "fredoka.woff2", "manifest.webmanifest", "ikon-180.png", "ikon-192.png", "ikon-512.png", "logo.png", "m0.jpg", "m1.jpg", "m2.jpg", "m3.jpg", "m4.jpg", "m5.jpg", "m6.jpg", "m7.jpg", "m8.jpg", "m9.jpg"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('rumblok')&&n!=C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method!='GET'||!e.request.url.startsWith(self.location.origin))return;e.respondWith(fetch(e.request).then(r=>{if(r.ok){const k=r.clone();caches.open(C).then(c=>c.put(e.request,k))}return r}).catch(()=>caches.match(e.request,{ignoreSearch:true})))});
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!='GET'||u.origin!=self.location.origin)return;const page=e.request.mode=='navigate',q=page?fetch(u.href,{cache:'no-cache'}):caches.match(e.request,{cacheName:C}).then(r=>r||fetch(e.request));e.respondWith(q.catch(()=>caches.match(page?'index.html':e.request,{ignoreSearch:true})))});

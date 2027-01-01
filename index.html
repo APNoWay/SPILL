@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="RUMBLOK">
 <meta name="robots" content="noindex">
+<meta property="og:title" content="RUMBLOK"><meta property="og:image" content="ikon-512.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="ikon-180.png">
 <link rel="icon" href="ikon-192.png">
@@ -52,16 +53,30 @@ small{color:var(--dim);font-weight:500;font-size:13px}
 .foot{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
 </style>
 <section id="home" class="scr on">
-  <div class="row"><div class="lang"><button id="en">EN</button><button id="no">NO</button></div><h1 class="logo"><img src="logo.png" alt="RUMBLOK"></h1><span class="sp"></span><button id="full"></button><button id="snd"></button></div>
+  <div class="row"><div class="lang"><button id="en">EN</button><button id="no">NO</button></div><h1 class="logo"><img src="logo.png" alt="RUMBLOK"></h1><span class="sp"></span><button id="bPr" class="purse"><i class="coin"></i><b id="purse">0</b><small><span data-t="lvlH"></span> <span id="lvn">1</span></small></button><button id="bSe" data-t="sett"></button></div>
   <div>
     <div class="row" style="margin-bottom:12px"><button id="bSet"><small data-t="setup"></small><b id="sum"></b></button><div class="lvr"><small data-t="level"></small><div id="hlev" class="ch2"></div></div></div>
-    <div class="foot"><button id="bSkin" data-t="skins"></button><button id="bCus" data-t="customize"></button><button id="bAb" data-t="abilities"></button><span class="sp"></span><button id="bPlay" class="go big" data-t="play"></button></div>
+    <div class="foot"><button id="bSkin" data-t="skins"></button><button id="bCus" data-t="customize"></button><button id="bMp" class="fr" data-t="friends"></button><span class="sp"></span><button id="bPlay" class="go big" data-t="play"></button></div>
   </div>
 </section>
+<div id="toast" role="status"></div>
+
+<section id="sett" class="scr sheet"><div class="row"><button class="bk" aria-label="Back">←</button><h1 data-t="sett"></h1></div>
+  <div class="pan"><div id="sws"></div><div class="row"><button id="bAb" data-t="how"></button><button id="full"></button></div></div></section>
+
+<section id="prog" class="scr sheet"><div class="row"><button class="bk" aria-label="Back">←</button><h1 data-t="prog"></h1><span class="sp"></span><div class="chip"><i class="coin"></i><b id="pCo"></b></div></div>
+  <div class="pan"><div><h2 id="pLv"></h2><div class="bar"><i id="pBar"></i></div></div><div><small data-t="misH"></small><div id="pMis"></div></div><div><small id="pRh"></small><div id="pRec"></div></div></div></section>
+
+<section id="mp" class="scr sheet"><div class="row"><button class="bk" aria-label="Back">←</button><h1 data-t="friends"></h1></div>
+  <div class="pan">
+    <div id="mpIn"><div class="two"><div><button id="mpNew" class="go big" data-t="mpNew"></button></div><div class="jn"><input id="mpC" autocomplete="off" autocapitalize="characters" maxlength="7" placeholder="ABCDE" aria-label="Code"><button id="mpJoin" data-t="mpGet"></button></div></div><p id="mpE"></p><small data-t="mpInfo"></small></div>
+    <div id="mpRoom"><div class="row"><div><small data-t="mpCode"></small><b id="mpCode"></b></div><button id="mpSms" class="go" data-t="mpSms"></button><button id="mpShare" data-t="mpShare"></button><span class="sp"></span><button id="mpOut" data-t="mpOut"></button></div><p id="mpSt"></p><div id="mpPl"></div><div class="row" id="mpHo"><button id="mpSet" data-t="setup"></button><span class="sp"></span><button id="mpGo" class="go big" data-t="mpGo"></button></div></div>
+  </div></section>
+
 
 <section id="setup" class="scr">
   <div class="row"><button class="bk" aria-label="Back">←</button><h1 data-t="setup"></h1><span class="sp"></span><button id="sPlay" class="go" data-t="play" style="font-size:20px;padding:8px 32px"></button></div>
-  <div class="pan"><div><small data-t="arena"></small><div id="maps"></div></div><div><small data-t="level"></small><div id="levels" class="ch"></div></div><div><small data-t="scen"></small><div id="scens" class="ch"></div></div><div><small data-t="bsize"></small><div id="sizes" class="ch"></div></div><div><small data-t="haz"></small><div id="rules" class="row"></div><p id="hint"></p></div></div>
+  <div class="pan"><div><small data-t="gtype"></small><div id="gms" class="ch"></div><p id="gmd"></p></div><div><small data-t="arena"></small><div id="maps"></div></div><div><small data-t="level"></small><div id="levels" class="ch"></div></div><div class="sv"><small data-t="scen"></small><div id="scens" class="ch"></div></div><div><small data-t="bsize"></small><div id="sizes" class="ch"></div></div><div class="sv"><small data-t="haz"></small><div id="rules" class="row"></div><p id="hint"></p></div></div>
 </section>
 
 <style>
@@ -90,7 +105,7 @@ small{color:var(--dim);font-weight:500;font-size:13px}
 @media(max-width:560px){#obj{top:calc(max(12px,env(safe-area-inset-top)) + 42px)}#wav{left:max(12px,env(safe-area-inset-left));transform:none}#hp{top:calc(max(12px,env(safe-area-inset-top)) + 84px)}}
 </style>
 <section id="hud" class="scr">
-  <div id="obj" class="tag"></div><div id="wav" class="tag"></div><div id="out" class="tag"></div><div id="hp"></div><button id="quit" data-t="quit"></button>
+  <div id="obj" class="tag"></div><div id="wav" class="tag"></div><div id="out" class="tag"></div><div id="hp"></div><div id="got" class="tag" hidden></div><button id="quit" data-t="quit"></button>
   <div id="msg"></div><div id="joy"><b></b></div>
   <div id="btn">
     <button id="dash" aria-label="Dash"><svg viewBox="0 0 24 24"><path d="M3 7h9M2 12h7M3 17h9M13 5l7 7-7 7"/></svg><kbd>Shift</kbd></button>
@@ -123,8 +138,8 @@ input[type=range]{width:100%;accent-color:#2fa7a0;height:44px;touch-action:pan-x
 #end{justify-content:space-between;flex-direction:column;background:none}@media(min-aspect-ratio:11/10){#end>.pan{align-self:flex-start}}#end h1{font-size:46px}#end .pan{text-align:center;padding:12px 30px}
 </style>
 <section id="skins" class="scr">
-  <div class="left row"><button class="bk" aria-label="Back">←</button><h1 data-t="skins"></h1></div>
-  <div class="lb"><h2 id="sName" style="font-size:24px"></h2><span id="sTier" class="tier"></span><div class="row"><button id="sCus" data-t="customize"></button><button id="sEq" class="go" data-t="equip"></button></div></div>
+  <div class="left row"><button class="bk" aria-label="Back">←</button><h1 data-t="skins"></h1><div class="chip"><i class="coin"></i><b id="sCoin"></b></div></div>
+  <div class="lb"><h2 id="sName" style="font-size:24px"></h2><span id="sTier" class="tier"></span><div class="row"><button id="sCus" data-t="customize"></button><button id="sEq" class="go"></button></div></div>
   <div class="side pan"><div id="flt" class="tabs"></div><div id="sGrid" class="grid"></div></div>
 </section>
 <section id="cus" class="scr">
@@ -133,9 +148,35 @@ input[type=range]{width:100%;accent-color:#2fa7a0;height:44px;touch-action:pan-x
   <div class="side pan"><div id="tabs" class="tabs"></div><div id="opts" class="opts"></div></div>
 </section>
 <section id="ab" class="scr"><div class="pan"><h1 data-t="abilities" style="margin-bottom:8px"></h1><ul id="abl"></ul><button class="bk go" data-t="back"></button></div></section>
-<section id="end" class="scr"><div class="pan"><h1 id="eT"></h1><p id="eS"></p></div><div class="row"><button id="eHome" data-t="menu"></button><button id="eAgain" class="go big" data-t="again"></button></div></section>
+<section id="end" class="scr"><div class="pan"><h1 id="eT"></h1><p id="eS"></p><p id="eR"></p></div><div class="row"><button id="eHome" data-t="menu"></button><button id="eAgain" class="go big" data-t="again"></button></div></section>
 
-<script type="module" src="game.js"></script>
+<script type="module" src="game.js?v=1.5.0"></script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});navigator.storage?.persist?.().catch(()=>{})</script>
+<style>
+/* Liquid Glass: bright rim, soft inner light, colour from what lies behind. Real blur only in menus, so play stays fast. */
+:root{--gl:linear-gradient(140deg,#ffffff42 0%,#ffffff14 34%,#ffffff08 62%,#ffffff2e 100%);--rim:inset 0 1px 0 #ffffff9c,inset 0 0 0 1px #ffffff26,inset 0 -10px 18px -10px #ffffff40,0 8px 24px #03101c5e}
+button,.lvr,.lang,.chip,.pan,.tag,#codeB{border:0;background:var(--gl),#16324a73;box-shadow:var(--rim)}
+.card.r0{background:var(--gl),#2c6f86cc!important}.card.r1{background:var(--gl),#3a5ab6cc!important}.card.r2{background:var(--gl),#7a4ab4cc!important}.card.r3{background:var(--gl),#c27a22d9!important}
+#home button:not(.go):not(.fr):not(.on),.lvr,.lang{background:var(--gl),#12304a9c}.lang button:not(.on){background:none!important}
+button{border-radius:20px;transition:transform .18s cubic-bezier(.3,1.6,.5,1),filter .15s;touch-action:manipulation;-webkit-tap-highlight-color:transparent;text-shadow:0 1px 2px #06131f99}button:active{transform:scale(.94);filter:brightness(1.25)}button:disabled{opacity:.5}
+#home button,.lvr,.lang,.chip,.sheet .pan,#setup .pan,.side.pan,#end .pan,#ab .pan,.lb button,.left button,.sheet>.row button,#setup>.row button,#end button{-webkit-backdrop-filter:blur(16px) saturate(1.8) brightness(1.06);backdrop-filter:blur(16px) saturate(1.8) brightness(1.06)}
+.pan{border-radius:28px;background:var(--gl),#0f253a9e;padding:16px}.pan button{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:var(--gl),#2a4f6b66;box-shadow:inset 0 1px 0 #ffffff66,inset 0 0 0 1px #ffffff1f}
+.go,.pan .go{background:linear-gradient(160deg,#ffffff70 0%,#ffffff12 38%,#ffffff00 60%,#ffffff38 100%),linear-gradient(#ff9a3c,#ff5a2e)!important;color:#fff}
+.fr{background:var(--gl),#3f7bffb0!important}.lang{border-radius:20px}.lang button,.ch2 button{box-shadow:none;background:none}.lang .on,.ch2 .on,.tabs .on,.ch .on{background:linear-gradient(160deg,#ffffff66,#ffffff10 45%),#ff7a35!important;border-color:#ffffffb0!important;box-shadow:inset 0 1px 0 #ffffffb0!important}
+.ch2 button{background:#06182766;border:0}.lvr{border-radius:24px}#bSet{border-radius:24px}.big{border-radius:30px;font-size:28px}
+.coin{display:inline-block;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b8,#ffc62e 45%,#d98a10);box-shadow:0 0 0 2px #fff6 inset;flex:none}.purse,.chip{display:flex;align-items:center;gap:8px}.chip{border-radius:20px;padding:8px 14px;min-height:44px}
+.sheet,#setup{background:#08182699;flex-direction:column;gap:10px}.sheet .pan{flex:1;min-height:0;overflow-y:auto;touch-action:pan-y;display:flex;flex-direction:column;gap:16px;-webkit-overflow-scrolling:touch}
+#sws{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}.sws{display:flex;gap:14px;align-items:center;text-align:left;padding:12px 16px}.sws small{display:block;margin-top:2px}.sws>i{width:52px;height:31px;border-radius:16px;background:#04121f99;position:relative;flex:none;transition:background .2s}.sws>i::after{content:"";position:absolute;left:3px;top:3px;width:25px;height:25px;border-radius:50%;background:linear-gradient(#fff,#dbe6ee);box-shadow:0 2px 6px #0007;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}.sws.on>i{background:#ff7a35}.sws.on>i::after{transform:translateX(21px)}#rules .on i{background:#ff7a35}
+.bar{height:16px;border-radius:8px;background:#04121f99;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#ff7a35,#ffc62e)}
+#pMis,#pRec{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:6px}.mi,.rc{position:relative;overflow:hidden;border-radius:16px;padding:12px 14px;background:#04121f80;display:flex;justify-content:space-between;gap:10px}.mi i{position:absolute;left:0;bottom:0;height:5px;background:#ffc62e}.mi.ok{background:#1c6b4f99}.rc b{font-size:20px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;align-items:center}.two .big{width:100%}.jn{display:flex;gap:8px}#mpC{font:600 24px Fredoka;letter-spacing:5px;text-transform:uppercase;text-align:center;color:#fff;background:#04121f99;border:1px solid #ffffff4d;border-radius:18px;min-width:0;width:100%;min-height:56px}#mpC::placeholder{color:#ffffff38}#mpE,#mpSt{margin:10px 0;min-height:1.3em}#mpE{color:#ffc2b3}#mpCode{display:block;font-size:40px;letter-spacing:7px;line-height:1.1;user-select:all;-webkit-user-select:all}
+#mpPl{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-bottom:12px}#mpPl .card{text-align:center}#mpPl span{position:absolute;left:0;right:0;bottom:3px;font-size:14px;text-shadow:0 1px 3px #000}@media(max-width:560px){#mpPl{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#toast{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));transform:translate(-50%,-90px);background:var(--gl),#10283ddd;box-shadow:var(--rim);border-radius:22px;padding:11px 22px;z-index:20;transition:transform .35s cubic-bezier(.3,1.4,.5,1);pointer-events:none;text-align:center;max-width:90vw}#toast.on{transform:translate(-50%,0)}
+.tag{border-radius:16px;background:var(--gl),#0f253a8c}#hud #quit{background:var(--gl),#0f253a8c;border-radius:16px}#btn button{background:linear-gradient(145deg,#ffffff4d,#ffffff0d 42%,#ffffff26),#12304a7a;border:0;box-shadow:inset 0 2px 1px #ffffffa0,inset 0 0 0 1.5px #ffffff52,inset 0 -8px 14px -6px #ffffff50;will-change:transform}#joy{border:0;background:radial-gradient(circle,#ffffff14 40%,#ffffff2b),#12304a66;box-shadow:inset 0 2px 1px #ffffff80,inset 0 0 0 1.5px #ffffff40}#joy b{background:radial-gradient(circle at 36% 28%,#fff,#dfeaf2 55%,#a9bfce);box-shadow:0 4px 12px #0006;will-change:transform}
+.tb{color:#8cc4ff}.tr{color:#ff9d9d}#got{right:max(12px,env(safe-area-inset-right));top:calc(max(12px,env(safe-area-inset-top)) + 42px);color:#ffe08a}#got::before{content:"● "}.low #got{top:max(12px,env(safe-area-inset-top));right:auto;left:calc(50% - 130px)}
+.lk img{filter:brightness(.45) saturate(.6)}.pr{position:absolute;left:50%;bottom:5px;transform:translateX(-50%);background:#06131fcc;color:#ffe08a;border-radius:9px;padding:0 9px;font-size:14px}#gmd{margin:8px 0 0;color:var(--dim)}#eR{color:#ffe08a;font-size:20px;margin-top:4px}
+[hidden]{display:none!important}body,html{overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media(prefers-reduced-transparency:reduce){.pan,button,.tag{background:#16324af2;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+</style>
 </body>
 </html>
