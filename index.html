@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=overlays-content,user-scalable=no">
+<title>RUMBLOK</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="RUMBLOK: a 3D party survival game for phones.">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RUMBLOK">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="ikon-180.png">
+<link rel="icon" href="ikon-192.png">
+<meta name="theme-color" content="#14263a">
+<style>
+[hidden]{display:none!important}
+claude-share{--claude-color:#f2f5f7;--claude-background:#1e3650;--claude-radius:14px;--claude-height:44px}
+@font-face{font-family:Fredoka;src:url(fredoka.woff2) format("woff2");font-weight:300 700;font-display:swap}
+:root{color-scheme:dark;--p:#14263a;--p2:#1e3650;--l:#35536f;--ink:#f2f5f7;--dim:#a9bccb;--hi:#2fa7a0;--am:#f0a63c;--co:#e8674f}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#14263a;color:var(--ink);font:600 16px/1.35 Fredoka,system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+button{font:inherit;color:inherit;border:0;background:var(--p2);border-radius:14px;min-height:44px;padding:8px 16px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.go{background:var(--hi)}.big{font-size:26px;min-height:64px;padding:8px 38px;border-radius:20px}
+.scr{position:fixed;inset:var(--it,0px) var(--ir,0px) var(--ib,0px) var(--il,0px);display:none;padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));pointer-events:none}
+.scr.on{display:flex}.scr>*{pointer-events:auto}
+.pan{background:#14263aee;border-radius:18px;padding:12px}
+h1,h2,p{margin:0}h1{font-size:30px;line-height:1.05;font-weight:700;text-shadow:0 2px 0 #14263a,0 0 10px #14263a88}h2{font-size:18px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{flex:1}
+small{color:var(--dim);font-weight:500;font-size:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"./three.js"}}</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<style>
+#home{flex-direction:column;justify-content:space-between}
+#bSet{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 18px;border-radius:18px;min-height:62px}#bSet b{font-size:19px}#bSet b::after{content:" ›"}
+.lvr{background:var(--p2);border-radius:18px;padding:8px 14px;display:flex;flex-direction:column;gap:3px}.ch2{display:flex;gap:6px}.ch2 button{min-width:44px;min-height:44px;padding:0;background:#0e1c2b;border:3px solid transparent}.ch2 .on{background:var(--hi);border-color:#fff}
+#setup{flex-direction:column;gap:10px;background:#0e1c2bb3}#setup .pan{flex:1;min-height:0;overflow-y:auto;touch-action:pan-y;display:flex;flex-direction:column;gap:14px}#setup .pan>div>small{display:block;margin-bottom:6px;font-size:14px}
+#maps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}#maps button{padding:0;border:3px solid transparent;overflow:hidden;position:relative;min-height:0}#maps img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}#maps span{position:absolute;left:6px;bottom:6px;background:#14263ae6;border-radius:8px;padding:1px 9px;font-size:15px}#maps button.on{border-color:#fff}
+@media(max-width:560px){#maps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.logo img{display:block;height:46px;width:auto}
+.lang{display:flex;background:var(--p);border-radius:14px;padding:3px}.lang button{background:none;padding:4px 14px;min-height:40px}.lang button.on{background:var(--hi)}
+#rules button{display:flex;gap:9px;align-items:center;padding:6px 14px}#rules i{width:38px;height:22px;border-radius:11px;background:#0e1c2b;position:relative;flex:none}#rules i::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#a9bccb}#rules .on i{background:var(--hi)}#rules .on i::after{left:19px;background:#fff}
+#hint{margin:8px 0 0;font-size:15px}
+.foot{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+</style>
+<section id="home" class="scr on">
+  <div class="row"><div class="lang"><button id="en">EN</button><button id="no">NO</button></div><h1 class="logo"><img src="logo.png" alt="RUMBLOK"></h1><span class="sp"></span><button id="full"></button><button id="snd"></button></div>
+  <div>
+    <div class="row" style="margin-bottom:12px"><button id="bSet"><small data-t="setup"></small><b id="sum"></b></button><div class="lvr"><small data-t="level"></small><div id="hlev" class="ch2"></div></div></div>
+    <div class="foot"><button id="bSkin" data-t="skins"></button><button id="bCus" data-t="customize"></button><button id="bAb" data-t="abilities"></button><span class="sp"></span><button id="bPlay" class="go big" data-t="play"></button></div>
+  </div>
+</section>
+
+<section id="setup" class="scr">
+  <div class="row"><button class="bk" aria-label="Back">←</button><h1 data-t="setup"></h1><span class="sp"></span><button id="sPlay" class="go" data-t="play" style="font-size:20px;padding:8px 32px"></button></div>
+  <div class="pan"><div><small data-t="arena"></small><div id="maps"></div></div><div><small data-t="level"></small><div id="levels" class="ch"></div></div><div><small data-t="scen"></small><div id="scens" class="ch"></div></div><div><small data-t="bsize"></small><div id="sizes" class="ch"></div></div><div><small data-t="haz"></small><div id="rules" class="row"></div><p id="hint"></p></div></div>
+</section>
+
+<style>
+#hud>*{position:absolute;pointer-events:none}#hud #quit{pointer-events:auto}
+.tag{background:#14263ae6;border-radius:12px;padding:6px 14px;white-space:nowrap}
+#obj{left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top))}
+#wav{left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%)}
+#out{right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));text-align:right}
+#hp{left:max(12px,env(safe-area-inset-left));top:calc(max(12px,env(safe-area-inset-top)) + 42px);display:flex;gap:4px}
+#hp i{width:20px;height:20px;border-radius:6px;background:var(--co)}#hp i.x{background:#ffffff30}
+#quit{pointer-events:auto;right:max(12px,env(safe-area-inset-right));top:calc(max(12px,env(safe-area-inset-top)) + 64px);background:#14263ae6;min-height:40px;padding:4px 14px}
+@media(max-height:480px){.big{min-height:56px}}
+#joy{left:max(22px,env(safe-area-inset-left));bottom:max(24px,env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;background:#14263a99;border:3px solid #ffffff55}
+#joy b{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:#e9f0f3}
+#btn{right:max(26px,env(safe-area-inset-right));bottom:max(30px,env(safe-area-inset-bottom));transform-origin:100% 100%;width:236px;height:206px}
+#btn button{position:absolute;border-radius:50%;width:62px;height:62px;padding:0;background:#14263acc;border:3px solid #ffffff88;pointer-events:auto;display:grid;place-items:center;overflow:hidden;min-height:0;touch-action:none}
+#btn svg{width:32px;height:32px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+#btn .cd{position:absolute;inset:0;background:#0b1723cc;display:none;place-items:center;font-size:22px}
+#btn kbd{position:absolute;bottom:2px;font:600 11px Fredoka;color:#fff9}
+#jump{width:92px!important;height:92px!important;right:0;bottom:0}#jump svg{width:46px;height:46px}
+#dash{right:102px;bottom:0}#a0{right:172px;bottom:44px}#a1{right:106px;bottom:72px}#a2{right:66px;bottom:130px}#a3{right:0;bottom:104px}
+#msg{left:50%;top:26%;transform:translateX(-50%);font-size:34px;font-weight:700;text-align:center;text-shadow:0 3px 0 #14263a;white-space:nowrap}
+.low #btn{transform:scale(.84)}.low #joy{width:112px;height:112px}.low #hud #quit{top:max(8px,env(safe-area-inset-top));right:auto;left:calc(50% + 64px)}
+#codeB{background:#14263af2;border-radius:16px;padding:12px;max-width:330px;display:flex;flex-direction:column;gap:8px}#codeB[hidden]{display:none}#code{font-size:22px;letter-spacing:1px;user-select:all;-webkit-user-select:all}#codeIn{font:inherit;font-size:17px;color:inherit;background:#0e1c2b;border:2px solid #ffffff44;border-radius:12px;padding:8px 10px;min-width:0;flex:1;min-height:44px;text-transform:uppercase}#codeE{color:#ffb3a3}
+@media(hover:hover) and (pointer:fine){#joy{display:none}}@media(hover:none){#btn kbd{display:none}}
+@media(max-width:560px){#obj{top:calc(max(12px,env(safe-area-inset-top)) + 42px)}#wav{left:max(12px,env(safe-area-inset-left));transform:none}#hp{top:calc(max(12px,env(safe-area-inset-top)) + 84px)}}
+</style>
+<section id="hud" class="scr">
+  <div id="obj" class="tag"></div><div id="wav" class="tag"></div><div id="out" class="tag"></div><div id="hp"></div><button id="quit" data-t="quit"></button>
+  <div id="msg"></div><div id="joy"><b></b></div>
+  <div id="btn">
+    <button id="dash" aria-label="Dash"><svg viewBox="0 0 24 24"><path d="M3 7h9M2 12h7M3 17h9M13 5l7 7-7 7"/></svg><kbd>Shift</kbd></button>
+    <button id="a0" aria-label="Wall"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 9.7h18M3 14.3h18M9 5v4.7M15 5v4.7M12 9.7v4.6M9 14.3V19M15 14.3V19"/></svg><kbd>1</kbd><span class="cd"></span></button>
+    <button id="a1" aria-label="Hook"><svg viewBox="0 0 24 24"><path d="M12 3v11a4 4 0 0 1-8 0M12 14a4 4 0 0 0 8 0M4 14l-1.5 2.5M4 14l2.5 1.5M20 14l1.5 2.5M20 14l-2.5 1.5"/></svg><kbd>2</kbd><span class="cd"></span></button>
+    <button id="a2" aria-label="Gust"><svg viewBox="0 0 24 24"><path d="M3 9h11a3 3 0 1 0-3-3M3 13h15a3 3 0 1 1-3 3M3 17h7a2 2 0 1 1-2 2"/></svg><kbd>3</kbd><span class="cd"></span></button>
+    <button id="a3" aria-label="Shield"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 7.7-8 9-4.5-1.3-8-4-8-9V6z"/></svg><kbd>4</kbd><span class="cd"></span></button>
+    <button id="jump" aria-label="Jump"><svg viewBox="0 0 24 24"><path d="M12 20V5M5 12l7-7 7 7"/></svg></button>
+  </div>
+</section>
+
+<style>
+#skins,#cus{justify-content:flex-end;gap:10px}
+.left{position:absolute;left:max(14px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top))}
+.lb{position:absolute;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.side{width:min(54%,620px);height:100%;display:flex;flex-direction:column;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;overflow-y:auto;touch-action:pan-y;align-content:start;grid-auto-rows:max-content}
+.card{padding:0;border-radius:14px;border:3px solid transparent;position:relative;overflow:hidden;min-height:0}
+.card img{width:100%;height:auto;aspect-ratio:1;display:block}.card.on{border-color:#fff}
+.r0{background:#2c6f86}.r1{background:#3a5aa6}.r2{background:#6a4a9c}.r3{background:#b9762a}
+.tier{padding:3px 12px;border-radius:9px;font-size:14px;display:inline-block}
+.tabs{display:flex;gap:6px;overflow-x:auto;touch-action:pan-x;flex:none}.tabs button{flex:none;padding:6px 13px}.tabs .on{background:var(--hi)}
+.opts{overflow-y:auto;touch-action:pan-y;display:flex;flex-direction:column;gap:12px}
+.sw{display:flex;flex-wrap:wrap;gap:8px}.sw button{width:44px;height:44px;border-radius:50%;padding:0;border:3px solid transparent}.sw .on,.ch .on{border-color:#fff}
+.ch{display:flex;flex-wrap:wrap;gap:8px}.ch button{border:3px solid transparent;padding:6px 14px}
+input[type=range]{width:100%;accent-color:#2fa7a0;height:44px;touch-action:pan-x}
+@media(max-aspect-ratio:1/1){#skins,#cus{align-items:flex-end}.side{width:100%;height:52%}.lb{bottom:calc(53% + 14px)}}
+#ab,#end{align-items:center;justify-content:center;background:#0e1c2b99}
+#ab .pan{max-width:620px;max-height:100%;overflow:auto;touch-action:pan-y;padding:18px}#ab li{margin:10px 0;font-weight:500}#ab ul{padding-left:20px;margin:0 0 12px}
+#end{justify-content:space-between;flex-direction:column;background:none}@media(min-aspect-ratio:11/10){#end>.pan{align-self:flex-start}}#end h1{font-size:46px}#end .pan{text-align:center;padding:12px 30px}
+</style>
+<section id="skins" class="scr">
+  <div class="left row"><button class="bk" aria-label="Back">←</button><h1 data-t="skins"></h1></div>
+  <div class="lb"><h2 id="sName" style="font-size:24px"></h2><span id="sTier" class="tier"></span><div class="row"><button id="sCus" data-t="customize"></button><button id="sEq" class="go" data-t="equip"></button></div></div>
+  <div class="side pan"><div id="flt" class="tabs"></div><div id="sGrid" class="grid"></div></div>
+</section>
+<section id="cus" class="scr">
+  <div class="left row"><button class="bk" aria-label="Back">←</button><h1 data-t="customize"></h1></div>
+  <div class="lb"><div id="codeB" hidden><small data-t="codeH"></small><b id="code"></b><div class="row" style="flex-wrap:nowrap"><input id="codeIn" autocomplete="off" autocapitalize="characters" maxlength="24"><button id="codeGo" class="go" data-t="codeG"></button></div><small id="codeE"></small></div><div class="row"><button id="bCode" data-t="code"></button><button id="cRnd" data-t="random"></button><button id="cSave" class="go" data-t="save"></button></div></div>
+  <div class="side pan"><div id="tabs" class="tabs"></div><div id="opts" class="opts"></div></div>
+</section>
+<section id="ab" class="scr"><div class="pan"><h1 data-t="abilities" style="margin-bottom:8px"></h1><ul id="abl"></ul><button class="bk go" data-t="back"></button></div></section>
+<section id="end" class="scr"><div class="pan"><h1 id="eT"></h1><p id="eS"></p></div><div class="row"><button id="eHome" data-t="menu"></button><button id="eAgain" class="go big" data-t="again"></button></div></section>
+
+<script type="module" src="game.js"></script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});navigator.storage?.persist?.().catch(()=>{})</script>
+</body>
+</html>
